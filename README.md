@@ -1,31 +1,11 @@
-# 星落单机版
+# 210 成员属性投影（PR-210）
 
-当前可用本地账号打开原版主页、浏览成员与初始角色详情，并使用原返回、主页和快捷菜单。包名为 `dev.fallstar.standalone`，可与官方版并存。首次使用的本地账号是 UID 10001「单机玩家」，账号为 3 级以满足原导航门槛，初始角色为 1 级。
+## 文件
 
-单机 APK 自带冻结资源，由原 xasset 在首次启动时自动准备。账号和存档保存在本应用目录。APK 移除了 `android.permission.INTERNET` 和 `android.permission.READ_PHONE_STATE`，保留首次 SDK 条款和中文／日文配音选择。战斗、抽卡、完整养成等系统仍待开发，当前遇到未实现的请求会明确返回失败。
+| 路径 | 内容 |
+|---|---|
+| `docs/card-attribute-projection.md` | 101401 CardInfo 全字段投影（19 字段，含投影来源）+ ActorInfo 成员头部 + **level 语义存疑核对结论** + power/attributes 派生公式 + 101301 物品域对接（#32 钱包 PR） |
 
-## 获取源码和固定资源
+## 性质
 
-完整构建需要约 4.2 GB 原始输入。资源子模块保存官方底包的无损分段和固定版本的增量文件，准备工具验证资源并还原官方底包。打包器以该底包为输入，生成独立的单机 APK。
-
-先安装 Python 3.13，然后运行以下命令。Windows 可将 `python3.13` 换成 `py -3.13`，使用 `.\.venv\Scripts\Activate.ps1` 激活虚拟环境。
-
-```sh
-git clone --recurse-submodules https://github.com/luckyking232/starfall-standalone.git
-cd starfall-standalone
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m tools.prepare_resources
-python -m tools.compose_packed_runtime
-python -m tools.build_packed --build --runtime-source-file .local/packed-build/standalone.lua
-```
-
-已有源码仓库运行 `git submodule update --init --recursive`。只跑源码检查可以先跳过子模块。工具配置、全量测试和本地签名见 [构建手册](docs/build.md)。
-
-## 协作与验收
-
-- 本次仓库改名、资源上传、干净克隆构建和远端门禁的结果见 [协作工程迁移与复现验收](docs/repository-migration-acceptance.md)。
-- 从 `test` 创建临时分支，经 PR 合入 `test`。验证后再从 `test` 提 PR 到 `main`。操作和功能验收要求见 [协作手册](docs/collaboration.md)。
-- 正式打包与运行结构见 [运行合同](config/runtime-contract.json)。已有 MuMu 验收对应的历史签名包及验证范围见 [原主页验收](docs/standalone-home-acceptance.md)。近期进度见 [STATE.md](STATE.md)。
-- 公开录像来源见 [研究视频索引](docs/research-videos.md)。自有代码采用 [MIT 许可](LICENSE)，署名和游戏素材归属见 [NOTICE](NOTICE)。
+reference-only：纯字段事实文档，不动运行时 Lua/资源/打包。字段来自 PR-1 schema + 新协作者抓包（1401）+ PACKET_SPEC + 第三团队 04 协议基准交叉验证。
